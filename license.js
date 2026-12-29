@@ -13,7 +13,7 @@ return{gen(){const d=rnd(),Q=mul(d,G);return{d:hex(d),x:hex(Q[0]),y:hex(Q[1])}},
  sign(msg,d){for(;;){const k=rnd(),r=mod(mul(k,G)[0],N),s=mod(inv(k,N)*(sha(msg)+r*BigInt('0x'+d)),N);if(r&&s)return hex(r)+hex(s)}},
  verify(msg,sig,q){if(!/^[0-9a-f]{128}$/.test(sig))return false;const r=BigInt('0x'+sig.slice(0,64)),s=BigInt('0x'+sig.slice(64));if(!r||!s||r>=N||s>=N)return false;const w=inv(s,N),R=add(mul(mod(sha(msg)*w,N),G),mul(mod(r*w,N),[BigInt('0x'+q.x),BigInt('0x'+q.y)]));return!!R&&mod(R[0],N)===r}}})();
 /* کلید عمومی: محتوای public-key.json (بخش key) اینجا قرار می‌گیرد. قفل با این کلید فعال است. */
-const LIC_PUB={x:'0b9b3cbc7f6d97b149f32c1d66ad1fd8a144e15023f77b00efa284906496c940',y:'1af747e09d8cc15005f207acc3a386aecc2f9da1b122df390f3d4752a2afc57d'};
+const LIC_PUB={x:'c66ee64173eacd5e067484eade439bffb3b36a2ac546406e40b4a541ebf6b706',y:'dfec07a22056709d89c2523c727935273d4350e78cb23772396fa8ccd0237658'};
 const LS=(k,v)=>{try{if(v===undefined)return localStorage[k]||'';localStorage[k]=v}catch(e){return''}};
 const installId=()=>{let i=LS('licId');if(!i){i=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase().match(/.{4}/g).join('-');LS('licId',i)}return i};
 const unb=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
